@@ -95,12 +95,23 @@ The first launch refused to start because the environment required the isolation
 expressed differently. The launcher was corrected without removing isolation, then tested in the
 actual environment. Passing the local tests had not established that compatibility.
 
-**The checks remain disabled.** Before they become a requirement for tasks, the current products
-still need to be checked and the route from a detector's doubt to the reviewer's evidence needs
-to be completed. For now, doubts and written justifications block; they are not automatic passes.
+At that point the checks stayed disabled: the products themselves had not been checked, and a
+detector's doubt had no route to the reviewer.
 
 Installed, exercised on samples, and enabled to accept a deliverable are three different results.
 A test of the checker is not a guarantee about the product.
+
+## Then, enabled
+
+The two checks became one, shared by every project. Each repository's piece declares its languages,
+its text files and which code to look at. A missing translation sends the task back to the agent. A
+doubt goes to the reviewer, who follows where the text ends up and can pass it to the person. If the
+tool itself fails, the task stops, nothing is approved, and the check is repeated on the same work.
+
+It is now enabled for a mobile app, a website and an admin panel. On the factory's machine, with no
+network, the three passed without warnings, and an untranslated text planted on purpose made all three
+fail. No agent task has gone through it yet. It does not judge how good a translation is, or which
+language a long document is really written in.
 
 ## A separate trap: formatting is not a new call
 

@@ -110,6 +110,41 @@ One cost became obvious: the app checks took about five and a half minutes each 
 activation and again just after. Avoiding that duplicate run when nothing relevant has changed
 is the next improvement, not a saving already delivered.
 
+## Measuring every connected project before switching
+
+The web toolchain is a JavaScript runtime and its package manager, and both publish often. Showing
+that a new version starts says little: what matters is whether the projects still work with it.
+
+Before activating a new version, the update command now runs the checks of **every connected web
+project**, along the same path as a task and with no network. No project is named in the code:
+connecting one is enough for it to be measured.
+
+```mermaid
+flowchart LR
+    N[New version] --> P{Project checks<br/>with the new one}
+    P -->|Pass| A[Activate]
+    P -->|Fail| O{The same checks<br/>with the current one}
+    O -->|They passed| S[Do not activate:<br/>say what broke]
+    O -->|They failed too| W[Warn and go on]
+```
+
+- **A project that was already broken does not hold back the others.** Only what the new version
+  breaks stops the update.
+- **A project may name another version of the package manager.** The factory uses its own, with the
+  libraries the project pins, and says so, also in the pull request. Requiring the same version had
+  meant editing every project for every release, and nobody can tell a deliberate pin from one that
+  was simply left there.
+
+The first real update moved the package manager while two projects still named the previous version,
+without touching either. Then a temporary copy of one project was broken on purpose. A failure that
+only appeared with the new version counted as a break, and one that appeared with both was a warning.
+
+**A comparison is only worth something if the measurement worked.** In the first version of the code,
+if the box that runs the checks did not open, every check came out as failed with both versions. That
+read as "it was already failing", and the new version would have been activated without measuring
+anything. A second agent found it during review, with a fake box that only failed. The command now
+opens that same box first and stops if it does not answer.
+
 ## Limits
 
 - The probe is not a full task. It checks the pieces the agents depend on, not the quality of their
@@ -117,4 +152,5 @@ is the next improvement, not a saving already delivered.
 - Rolling back changes the program, not its data. If the new version migrated its data, the old one
   might not read it.
 - Only one step back is kept.
+- The project checks are the ones each project declares. They do not use the website as a person would.
 - The credential pattern is a safety net, not a guarantee: it looks for known shapes.

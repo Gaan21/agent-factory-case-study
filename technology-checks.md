@@ -70,12 +70,23 @@ flowchart LR
   It is now one command with one password: it checks, shows the plan, asks, applies that same plan
   and runs the health check.
 
+## The second technology: web projects
+
+Web projects came next, and they work for any project that uses the same package manager. What belongs
+to one project (which of its commands are checks, what it generates, what it needs to build) stays in
+its repository piece.
+
+- **Each check is one of the project's own commands**, and all of them must pass in full.
+- **Libraries are prepared beforehand, by a person's command.** They are downloaded without running
+  anything, installed in a box with no network, sealed, and mounted read-only in each task.
+- **The agent cannot change the rules it is measured by**: the linter, type, format and test settings,
+  or the project's commands. It cannot add comments that silence a warning, or skipped tests, either.
+
+On the factory's machine, with no network, two real projects built with different frameworks passed
+their ten checks. With a library added to the manifest but not installed, the package manager blocked
+the command instead of running it.
+
 ## Limits
 
-- Only the checking side is generic. Preparing the agent's box (copying the toolchain and the
-  project's installed packages) is still Flutter-only, with a pinned version. That changes when the
-  toolchain becomes updatable, the next step.
-- Web technologies come after that: the machine has no web runtime yet.
-- Checks must still be compared with the starting point today: old analysis findings do not block a
-  task. The owner decided that every check must pass in full, with the task fixing old failures and
-  the pull request listing what failed. That is designed, not built.
+- No agent has done a real web task this way yet. What has been measured is the projects as they are.
+- Only one package manager is supported. Others will be added when a project uses them.

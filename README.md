@@ -144,13 +144,13 @@ Two lessons from the switch:
 | Task page, start from the phone, model choice per role, notifications | **Verified** |
 | [A product owner per workstream](product-owner.md): briefs the person approves, one agent and one path per workstream, Claude among the models | **Verified on the factory's machine** from a computer's browser; the phone is not tested yet |
 | [Terminal for the agents](agent-terminal.md), with no network | **Verified**: the same task took 12 minutes instead of 29 |
-| [Keeping the agent runtimes current](keeping-runtimes-current.md), checking the effect instead of pinning versions | **Verified** on both runtimes; updates are run by hand |
+| [Keeping the agent runtimes current](keeping-runtimes-current.md), checking the effect instead of pinning versions | **Verified** on both runtimes; a new web toolchain is measured on every connected web project before it is activated; updates are run by hand |
 | [Installing changes with one command and a map](installing-changes.md): every file declared, foreign differences shown, only the approved plan applied | **Verified on the factory's machine**, rollback included; run by a person |
 | [Connecting a repository is declaring it](connecting-pieces.md): one file per piece, one reader and validator, a repository shared by several workstreams | **Verified on the factory's machine**: same catalog as before, health check green; run by a person |
-| [Checking a technology: three levels](technology-checks.md): the engine names no technology; Flutter moved to its own piece and folder, and one app's specifics to that app's piece | **Verified on the factory's machine**: identical behavior byte for byte, health check green; preparing the agent's box is still Flutter-only |
+| [Checking a technology: three levels](technology-checks.md): the engine names no technology; Flutter moved to its own piece and folder, and one app's specifics to that app's piece | **Verified on the factory's machine** for Flutter and for web projects: ten checks of two real projects, with no network; no agent has done a real web task yet |
 | Automatic branch and pull request, task closed on merge | **Installed**, publishing as a dedicated GitHub App; GitHub's rejection of forbidden operations, including deploys and secrets, **verified**; the first pull request from a real task is pending |
 | [Installing a project's dependencies](dependencies.md), so code tasks can run their tests | **Verified on the factory's machine** for one app, including an assisted end-to-end coding rehearsal with tests and a web build |
-| [Translation checks](checking-the-checks.md) | **Installed and exercised on Linux fixtures**, not enabled as a requirement for tasks; product coverage and the review of doubts remain open |
+| [Translation checks](checking-the-checks.md) | **Enabled** for an app, a website and a panel: the three pass, and a planted untranslated text fails in each; no agent task has gone through it yet |
 | [Keeping the account email out of web requests](account-email-filter.md) for the product owners that run on Claude | **Verified on the factory's machine** with a seeded attempt on each product owner; repeated after every update |
 | Code tests / checks on a running product | **Code tests exercised** in the rehearsal; interactive product checks remain **planned** |
 
@@ -182,7 +182,7 @@ now? What evidence is there, and what remains open?** Deep dives so far:
 - [Dependencies without network](dependencies.md): how a project's packages get installed without
   showing the code to the Internet or letting a task change them. Work in progress.
 - [Checking the checks](checking-the-checks.md): planted translation mistakes exposed gaps in
-  existing checks. From local measurements to an isolated Linux trial, not an enabled translation gate.
+  existing checks. From local measurements to a check enabled for three products.
 - [Keep the rules small, not hidden](shared-guides.md): short project instructions route to procedures
   and shared guides. Direct-work connections checked in both clients; automatic updates remain pending.
 - [Keeping the account email out of web requests](account-email-filter.md): a small deterministic
@@ -192,6 +192,8 @@ now? What evidence is there, and what remains open?** Deep dives so far:
 - [Connecting a repository is declaring it](connecting-pieces.md): the catalog as one file per
   piece, what is connected is what is allowed, and a first version that lost a capability.
 - [Checking a technology: three levels](technology-checks.md): an engine that names no technology,
-  a byte-for-byte check before and after, and a review that caught an install that would have stopped.
+  a byte-for-byte check before and after, and web projects as the second technology.
+- [Keeping the agent runtimes current](keeping-runtimes-current.md): check the effect, not the version,
+  and measure every connected project before switching.
 
 Maintenance instructions are in [AGENTS.md](AGENTS.md).
