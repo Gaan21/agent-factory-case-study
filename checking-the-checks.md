@@ -45,7 +45,7 @@ the originals.
 
 The first tests were local. The installed trial is described below; a pass still only covers
 resource integrity. It does not prove coverage of every screen, separate document, or language
-quality. The combined translation gate is still work in progress.
+quality.
 
 ## The second piece: text that skipped the translation system
 

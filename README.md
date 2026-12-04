@@ -25,6 +25,24 @@ having to read its code**. That is a goal under development, not a guarantee of 
 Each role can run on a different model, even from different providers, chosen per task. A model
 never grants permissions: it only proposes.
 
+## Several workstreams on one machine
+
+A **workstream** is one kind of work on one product. It is not a technology.
+
+| Workstream | What it holds | Today |
+|---|---|---|
+| Development of a product | Its app, website, admin panel, backend and product knowledge, together | **Set up**, with its product owner running |
+| Shared coding rules | The linter the apps use | **Set up**, with its product owner running |
+| Content for the same product | Its own process and checks, not a code build | Direction agreed, not built |
+
+A feature usually crosses the app, the website and the backend. Split by technology, each agent would
+see only its part, and the mistakes would appear at the joints. The technology belongs to each
+repository instead: in the same workstream, the app passes the app's checks and the website passes its own.
+
+Each workstream has its own product owner, which never sees the others. A repository, such as the
+product's knowledge, can serve several. The goal is that adding a workstream means
+[declaring its pieces](connecting-pieces.md), without touching the code. Some steps are still done by hand.
+
 ## The life of a task
 
 ```mermaid
@@ -149,9 +167,10 @@ Two lessons from the switch:
 | [Connecting a repository is declaring it](connecting-pieces.md): one file per piece, one reader and validator, a repository shared by several workstreams | **Verified on the factory's machine**: same catalog as before, health check green; run by a person |
 | [Checking a technology: three levels](technology-checks.md): the engine names no technology; Flutter moved to its own piece and folder, and one app's specifics to that app's piece | **Verified on the factory's machine** for Flutter and for web projects: ten checks of two real projects, with no network; no agent has done a real web task yet |
 | Automatic branch and pull request, task closed on merge | **Installed**, publishing as a dedicated GitHub App; GitHub's rejection of forbidden operations, including deploys and secrets, **verified**; the first pull request from a real task is pending |
-| [Installing a project's dependencies](dependencies.md), so code tasks can run their tests | **Verified on the factory's machine** for one app, including an assisted end-to-end coding rehearsal with tests and a web build |
+| [Installing a project's dependencies](dependencies.md), so code tasks can run their tests | **Verified on the factory's machine** for one app, including an assisted end-to-end coding rehearsal with tests and a web build, and for two web projects |
 | [Translation checks](checking-the-checks.md) | **Enabled** for an app, a website and a panel: the three pass, and a planted untranslated text fails in each; no agent task has gone through it yet |
 | [Keeping the account email out of web requests](account-email-filter.md) for the product owners that run on Claude | **Verified on the factory's machine** with a seeded attempt on each product owner; repeated after every update |
+| [Shared guides](shared-guides.md): short project rules that point to procedures and common guides | **Installed**; the same selection reaches the implementer and the reviewer of a task. Not yet used by a real task |
 | Code tests / checks on a running product | **Code tests exercised** in the rehearsal; interactive product checks remain **planned** |
 
 ## How a deliverable will be assessed
@@ -173,27 +192,7 @@ before unattended work. It describes design goals, not completed capabilities.
 ## A case study that grows with the project
 
 Each update answers three questions: **What was the problem? What changed, and how does it work
-now? What evidence is there, and what remains open?** Deep dives so far:
-
-- [A product owner per workstream](product-owner.md): briefs saved only when the person approves
-  them, and one agent per workstream that never sees the others.
-- [A terminal for the agents](agent-terminal.md): how agents run commands without network or
-  credentials, and what it saved.
-- [Dependencies without network](dependencies.md): how a project's packages get installed without
-  showing the code to the Internet or letting a task change them. Work in progress.
-- [Checking the checks](checking-the-checks.md): planted translation mistakes exposed gaps in
-  existing checks. From local measurements to a check enabled for three products.
-- [Keep the rules small, not hidden](shared-guides.md): short project instructions route to procedures
-  and shared guides. Direct-work connections checked in both clients; automatic updates remain pending.
-- [Keeping the account email out of web requests](account-email-filter.md): a small deterministic
-  filter, and a seeded attempt whose negative control first passed for the wrong reason.
-- [Installing changes with one command and a map](installing-changes.md): one line per file instead
-  of a new installer per change, and a check that found what the survey before it had missed.
-- [Connecting a repository is declaring it](connecting-pieces.md): the catalog as one file per
-  piece, what is connected is what is allowed, and a first version that lost a capability.
-- [Checking a technology: three levels](technology-checks.md): an engine that names no technology,
-  a byte-for-byte check before and after, and web projects as the second technology.
-- [Keeping the agent runtimes current](keeping-runtimes-current.md): check the effect, not the version,
-  and measure every connected project before switching.
+now? What evidence is there, and what remains open?** The pages are
+linked from [Where it stands](#where-it-stands).
 
 Maintenance instructions are in [AGENTS.md](AGENTS.md).

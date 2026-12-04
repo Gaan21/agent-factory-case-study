@@ -40,6 +40,9 @@ flowchart LR
 
 ### Install once per fingerprint
 
+Installing on its own whenever the fingerprint changed was the plan, and an earlier version of this
+page described it as done. It was not built: preparing has always been a person's command.
+
 The first design reinstalled for every task and deleted afterwards, so that one
 task could not leave anything behind for the next. Building it showed a simpler
 way to get the same guarantee:
@@ -48,7 +51,7 @@ way to get the same guarantee:
   determines it: the lock file and dependency settings of the starting version,
   the exact version of the linting plugin, and the toolchain version.
 - If the next task computes the same fingerprint, it **reuses** the folder. If
-  anything changed, it installs a new one automatically.
+  anything changed, a new one has to be prepared first.
 - No agent can write to it. Before reusing it, the factory compares every file
   with the manifest.
 
@@ -57,8 +60,8 @@ What this means day to day:
 | What changes in the product | What the factory does |
 |---|---|
 | Code, tests, texts, with the same dependencies | Reuses the installation; nothing to download |
-| A dependency is added or upgraded | New fingerprint: installs before the task, with no human step |
-| The linting plugin gets a new version | The same: new fingerprint, automatic install |
+| A dependency is added or upgraded | New fingerprint: the task stops and names the command that prepares it, run by a person |
+| The linting plugin or the toolchain gets a new version | A person runs the [update command](keeping-runtimes-current.md), which prepares and checks them together |
 | A deliverable that changes dependencies | Rejected: the person chooses third-party code, outside the factory |
 
 Reinstalling the same lock file for every task would not protect against a
@@ -131,12 +134,17 @@ the result where no box can reach it. It needs no new permissions.
 |---|---|
 | Dependencies | The deliverable cannot change them; checked without running anything |
 | Linter exceptions | No new exception to the architecture rules; also without running anything |
-| Analysis | A planted violation must show up; only warnings **new compared with the starting version** fail |
-| Formatting | **No worse than before**: new files formatted, already formatted files stay so. The starting version itself is not fully formatted |
+| Analysis | A planted violation must show up, and **no warning of any level may remain**, except exact exceptions approved for that project |
+| Formatting | **The whole package** is formatted |
 | Translations, tests, build | Generating translations changes nothing, tests pass, the web build finishes |
 | The project's own checks | "Check boxes" from a catalogue in the factory's configuration, switched on per project; **none by default**. Each must finish cleanly without changing any file |
 
-Measured on the factory's machine: a deliverable identical to the starting
+At first, only *new* warnings failed and formatting only had to be *no worse than
+before*. That let old problems stay forever. Now the whole package must be clean,
+and the agent also fixes what was already failing. The starting version is still
+measured, only so the pull request can say what came from before.
+
+Measured on the factory's machine with that first rule: a deliverable identical to the starting
 version passed everything in about four minutes; one with a new warning, an
 unformatted file and a broken test failed exactly those three. After the agent's
 commands, removing what the toolchain generates left the same files as the
@@ -181,5 +189,18 @@ index delivery, detail reads and results.
 
 - Human acceptance of the demonstration and further tasks; one assisted rehearsal
   is not evidence of general reliability or of a guideline benefit.
-- Old fingerprints take disk space until someone retires them. Retiring one is a
-  human decision: the factory moves it aside and never deletes it on its own.
+- This app's old installations still take disk space until someone removes them.
+
+## Removing what nobody uses
+
+Web projects use the same idea: each change of libraries or tools leaves behind a sealed
+installation that no longer serves anyone. A person's command now removes them. It keeps:
+
+- the one each project uses today;
+- the ones needed to go back to the previous tools;
+- the ones an unfinished task may still need;
+- anything it cannot identify.
+
+If it cannot read one of the projects, it deletes nothing: it would not know what that project
+needs. On the factory's machine it removed six of ten installations (6 GiB) and kept the two in use
+and the two needed to go back.

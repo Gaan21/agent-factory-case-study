@@ -74,7 +74,6 @@ fingerprint of the exact plan closed that gap, and it also covers the list of fi
 
 - A person runs every step; making it automatic is a separate decision.
 - Going back keeps only one step and restores programs, not migrated data.
-- Twelve test suites do not run on that machine. Six need a container, a disposable machine or
-  their own arguments, or test the computer-side command. Six need a tool that is missing there or
-  not yet connected to the check. The health check lists them every time.
+- A few test suites do not run on that machine: they need a container or their own arguments, test
+  the computer-side command, or need a tool that is not there. The health check lists them every time.
 - The other half, a command that updates the machine itself, is designed but not built.

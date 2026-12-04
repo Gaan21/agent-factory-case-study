@@ -66,6 +66,21 @@ agent writes into a task, which the person reads before approving it.
   blocked with no prompt in each, the control reached the prompt, and the log showed "no account"
   before each login and "has the email" after it.
 
+## A check that hid its reason
+
+Sometimes the seeded attempt failed, and passed when repeated. The health check kept only the last
+line of its output, so the guess was that the cheap model did not always try the call. Two things
+changed: the attempt repeats up to four times when the model does not try, and the health check
+prints the full reason.
+
+The next failure had a different reason. Neither product owner, idle for 17 hours, was offering any
+Claude model yet. Minutes later the same check passed four times in a row, each at the first attempt. The likely
+cause is that the server reloads the project on the first question and answers before Claude is
+ready; that is not proven. Waiting for Claude to appear is written and tested without models, and
+not yet verified on the factory's machine.
+
+**Retrying without knowing why it failed would have fixed a different problem.**
+
 ## What remains open
 
 - The check follows the runtimes, which update almost daily: it is repeated after each update, not
