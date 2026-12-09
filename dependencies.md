@@ -40,8 +40,8 @@ flowchart LR
 
 ### Install once per fingerprint
 
-Installing on its own whenever the fingerprint changed was the plan, and an earlier version of this
-page described it as done. It was not built: preparing has always been a person's command.
+For a long time preparing was a person's command. It now also happens on its own after a merge:
+see [After a merge, on their own](#after-a-merge-on-their-own).
 
 The first design reinstalled for every task and deleted afterwards, so that one
 task could not leave anything behind for the next. Building it showed a simpler
@@ -60,8 +60,9 @@ What this means day to day:
 | What changes in the product | What the factory does |
 |---|---|
 | Code, tests, texts, with the same dependencies | Reuses the installation; nothing to download |
-| A dependency is added or upgraded | New fingerprint: the task stops and names the command that prepares it, run by a person |
-| The linting plugin or the toolchain gets a new version | A person runs the [update command](keeping-runtimes-current.md), which prepares and checks them together |
+| A dependency is added or upgraded | New fingerprint, prepared on its own once the change is merged; a task asked for meanwhile waits |
+| The linting plugin gets a new version | Prepared and measured against every connected app on its own; switched on only if it breaks nothing that worked |
+| The toolchain gets a new version | A person runs the [update command](keeping-runtimes-current.md), which prepares and checks them together |
 | A deliverable that changes dependencies | Rejected: the person chooses third-party code, outside the factory |
 
 Reinstalling the same lock file for every task would not protect against a
@@ -189,18 +190,63 @@ index delivery, detail reads and results.
 
 - Human acceptance of the demonstration and further tasks; one assisted rehearsal
   is not evidence of general reliability or of a guideline benefit.
-- This app's old installations still take disk space until someone removes them.
 
-## Removing what nobody uses
+## After a merge, on their own
 
-Web projects use the same idea: each change of libraries or tools leaves behind a sealed
-installation that no longer serves anyone. A person's command now removes them. It keeps:
+**The merge is the approval.** Each project gets daily proposals of new library versions, with
+its own checks, and a person merges them. After that, nobody should have to type a command.
 
-- the one each project uses today;
-- the ones needed to go back to the previous tools;
-- the ones an unfinished task may still need;
-- anything it cannot identify.
+A program on the factory's machine looks at the main branch of every connected project. If its
+libraries are not prepared, it prepares them, one project at a time, and says nothing unless
+something fails. It runs with privileges and on its own, so it is kept narrow: only connected
+projects, only the tip of the main branch, a closed list of technologies, no arguments from anyone,
+and the same lock as the maintenance commands.
 
-If it cannot read one of the projects, it deletes nothing: it would not know what that project
-needs. On the factory's machine it removed six of ten installations (6 GiB) and kept the two in use
-and the two needed to go back.
+- **Two apps of the same technology** keep their own installations; the toolchain and the linting
+  plugin are shared.
+- **When the linting plugin moves on**, every connected app is prepared and measured with it before
+  switching. If it breaks something that worked, it is not switched on and a notice goes out; if
+  something was already failing, that is reported and does not hold the others back.
+- **A task asked for right after a merge waits** for its libraries instead of failing, and says why
+  if they cannot be prepared.
+- **An open version proposal does not stop a task**; any other open pull request still does.
+- **Notices carry no project names**: the notification service belongs to a third party, and a
+  private project's name says who the client is. The details are on the machine.
+
+Measured on the factory's machine, with passes started by hand (the automatic work stays off until
+the first real task): one pass prepared two web projects merged the day before, in about a minute;
+after an app's dependency update was merged, the next pass prepared it on its own. A task actually
+waiting, and a new linting plugin arriving in a pass, have only been tested off the machine so far.
+
+## Removing what nobody uses, on its own
+
+Each prepared change costs close to 1 GiB, and proposals come daily. The first removal command was a
+person's, and it only ran with the automatic work switched off: with that on, it would never run. It
+also deleted nothing at all if it could not read a single project. With several clients, one broken
+project would fill the disk for everybody.
+
+Now each pass removes what is left over, with the same protections. It keeps:
+
+- the installation of each project's main branch;
+- the ones an unfinished task uses or will use, even if not prepared yet;
+- the ones needed to go back to the previous tools, and, for apps, the last one measured;
+- anything prepared in the last three days;
+- anything it cannot identify;
+- **everything of a project it has doubts about**, and only of that project. A doubt sends one notice
+  while it lasts.
+
+Deleting is careful about timing. It first plans without stopping anything. Only if there is
+something to delete does it pause the start of new tasks, check that nothing is running, read again
+what the tasks use, plan again, and check again before each deletion. Then it leaves task start as it
+was. An installation is renamed before it is deleted, so an interruption never leaves a half-deleted
+one that looks valid.
+
+A second agent reviewed it before installing and found no case where it deleted something in use. It
+did find a transient fetch failure sending two notices instead of one, and leftovers of an
+interrupted deletion that could stay for weeks; both were fixed first.
+
+On the factory's machine, one pass started by hand removed 4 of 11 installations and freed 3 GB
+(from 8.6 to 5.6 GB). It kept the four that were protected without being current: two needed to go
+back to the previous web toolchain, one to go back on the apps' toolchain, and one prepared the day
+before.
+Afterwards, asking what would be removed answered: nothing.
