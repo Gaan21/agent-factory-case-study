@@ -158,6 +158,59 @@ had recomputed anything.
 This is one repetition, with a model that does not answer the same way twice. It
 shows the direction and the order of magnitude, not a figure that will repeat.
 
+## A browser that needed its own box
+
+The box that runs a website build prevented Chromium from isolating the processes
+that draw a page. Chromium refused to start. Giving the whole build more freedom
+would also give it to every script the project runs.
+
+We tried a separate, disposable box with no project files. In two runs, Playwright
+opened a local page with two buttons. The accessibility checker, axe, flagged only
+the one without a name. After we gave it a label, the warning disappeared.
+
+The renderer ran with system call filtering and a separate view of process IDs.
+In the second run, an outbound connection attempt returned “network unreachable.”
+No browser process remained after the test.
+
+We then built a real landing page template twice, as a private demo and as a
+simulated public site. The browser received 53 static files in read-only copies,
+without the project or its build tools. The checks covered the same six HTML
+pages, 52 links and 24 accessibility runs as continuous integration.
+
+Matching counts could still hide a missed page. So we changed only the English
+homepage of the public copy, one defect at a time. The HTML checker caught a
+duplicate ID, the link checker found a missing page, and the browser flagged an
+unnamed button at both screen widths, with the details open and closed.
+
+What if the browser never finishes? A successful build now leaves the result
+**pending**. The checker compares both reports against the page inventory,
+including each screen width and the open and closed views. In local tests, a
+missing view stopped the review and a reported defect pointed back to the page.
+
+On the factory machine, with the template's six real pages, the HTML review took
+1.5 seconds and peaked at 321 MiB; the browser review took 2.8 seconds and
+209 MiB, against limits of 1 and 2 GiB. With 128 or 96 MiB, the system killed
+the box for lack of memory. With a two-second limit, it was cut off for time.
+Stopped halfway, it left no process behind. None of these cases counted as a
+clean result.
+
+Then a real agent task added a “Back to top” link whose target was missing on
+purpose in the first attempt. We first removed the checker's program. The task
+stopped as a **factory fault** and did not go back to the agent. With the program
+restored and the task resumed, the broken anchor went back to the agent, which
+fixed it in the second attempt. All three reviews passed and the owner merged
+the change.
+
+We also tested a new set of tools **before making it the default**. In a Linux
+container with no default selected, the tools had to distinguish a clean page
+from one with a duplicate ID, a broken link and an unnamed button. They found
+all three on the right page. A separate test used two user accounts to pass a
+simulated build through the real checks and read the reports.
+
+On the factory machine, that same check stopped the first activation: the
+browser was missing four system libraries that an earlier package had not
+installed. Nothing was switched until they were added and the check passed.
+
 ## What remains unresolved?
 
 - **Commands run under the same system identity as the agent**, on the same
