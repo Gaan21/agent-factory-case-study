@@ -33,6 +33,7 @@ A **workstream** is one kind of work on one product. It is not a technology.
 |---|---|---|
 | Development of a product | Its app, website, admin panel, backend and product knowledge, together | **Set up**, with its product owner running |
 | Shared coding rules | The linter the apps use | **Set up**, with its product owner running |
+| [A client website](connecting-pieces.md#the-first-client-website) | A bilingual landing page built from a template | **First pull request merged**, private preview published for review |
 | Content for the same product | Its own process and checks, not a code build | Direction agreed, not built |
 
 A feature usually crosses the app, the website and the backend. Split by technology, each agent would
@@ -165,8 +166,8 @@ Two lessons from the switch:
 | [Keeping the agent runtimes current](keeping-runtimes-current.md), checking the effect instead of pinning versions | **Verified** on both runtimes; a new web toolchain is measured on every connected web project before it is activated; updates are run by hand |
 | [Installing changes with one command and a map](installing-changes.md): every file declared, foreign differences shown, only the approved plan applied | **Verified on the factory's machine**, rollback included; run by a person |
 | [Connecting a repository is declaring it](connecting-pieces.md): one file per piece, one reader and validator, a repository shared by several workstreams | **Verified on the factory's machine**: same catalog as before, health check green; run by a person |
-| [Checking a technology: three levels](technology-checks.md): the engine names no technology; Flutter moved to its own piece and folder, and one app's specifics to that app's piece | **Verified on the factory's machine** for Flutter and for web projects: ten checks of two real projects, with no network; no agent has done a real web task yet |
-| Automatic branch and pull request, task closed on merge | **Installed**, publishing as a dedicated GitHub App; GitHub's rejection of forbidden operations, including deploys and secrets, **verified**; the first pull request from a real task is pending |
+| [Checking a technology: three levels](technology-checks.md): the engine names no technology; Flutter moved to its own piece and folder, and one app's specifics to that app's piece | **Verified on the factory's machine** for Flutter and web projects, including a real landing page task |
+| Automatic branch and pull request, task closed on merge | **Installed**, publishing as a dedicated GitHub App; GitHub's rejection of forbidden operations, including deploys and secrets, **verified**. A person merged the first client website change |
 | [Installing a project's dependencies](dependencies.md), so code tasks can run their tests | **Verified on the factory's machine** for one app, including an assisted end-to-end coding rehearsal with tests and a web build, and for two web projects. Prepared after a merge and removed when left over **on their own, verified with passes started by hand** |
 | [Dependency updates that merge themselves](dependency-updates.md): fixed rules, no AI, a separate App, GitHub as the barrier | **Verified**: patch and minor updates of libraries and CI actions merged on their own, including by the daily scheduled pass, which runs hours late |
 | [Translation checks](checking-the-checks.md) | **Enabled** for an app, a website and a panel: the three pass, and a planted untranslated text fails in each; no agent task has gone through it yet |

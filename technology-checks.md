@@ -88,5 +88,6 @@ the command instead of running it.
 
 ## Limits
 
-- No agent has done a real web task this way yet. What has been measured is the projects as they are.
+- The [first client website](connecting-pieces.md#the-first-client-website) reached a private preview.
+  Passing the checks does not tell us whether the client likes the design.
 - Only one package manager is supported. Others will be added when a project uses them.

@@ -80,12 +80,45 @@ flowchart LR
   test copy is read-only. One test tried to edit copied files; another left Python caches behind.
   Both are now rehearsed the same way on the computer before installing.
 
+## The first client website
+
+The first client project started with exactly the template's files. We compared the fingerprints
+of both file trees in Git. That tells us what was copied, but says nothing about access or branch
+protections. The setup command checks those separately.
+
+An early rehearsal exposed a problem with asking for confirmation. After about ten prompts, the
+operator had answered yes to manual steps that were still undone. Now the operator approves one
+plan listing the changes, risks and how to undo them. The command stops if an operation differs
+from the plan. When a person grants the publishing app access, the command checks whether the app
+can actually reach the project. Adding the project to a browser is just a reminder: the command
+can't see that setting.
+
+We used that process for a bilingual landing page. The project already had an art direction, a
+photo and fonts. One agent adapted the site, another reviewed it, and a person merged the pull
+request and published a private preview. The preview gave us a design to judge. Final approval
+still belongs to the client.
+
+### What the next project gets
+
+The template could already list six services and four service areas by changing settings and
+translated text. Numbering the services like dimensions on a drawing took a component change.
+That visual choice stayed with the client.
+
+One change travelled back. Search engines get a machine-readable list of service areas called
+`areaServed`. The first site built it from the same translations visitors saw. Copying that code
+as written would have missed a case: **another site can hide the section without deleting the
+list**. The template now leaves the field out when the section is hidden or the profile represents
+a person. A check compares the settings, the rendered page and the machine-readable data in each
+language.
+
+The template is a starting point. Projects created earlier need their own change to get that check.
+
 ## Limits
 
 - There were four kinds of piece: workstream, repository, guide set and check. Technologies became
   the fifth in the next step ([three levels](technology-checks.md)). Pieces for tools that connect
   to the real world for testing, or for workstreams that are not about software, are still to be
   designed.
-- A new workstream still needs its own agent service, key and web route set up by hand.
+- Setup creates the agent service, key and web route. A person still signs in and grants access.
 - A piece only takes effect from the reviewed main branch, installed by a person. There is no
   screen for adding pieces yet.
