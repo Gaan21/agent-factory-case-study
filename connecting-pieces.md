@@ -113,6 +113,20 @@ language.
 
 The template is a starting point. Projects created earlier need their own change to get that check.
 
+### How an earlier site can get the same check
+
+We tried delivering the checks as a development package. We installed a locally packed
+archive in adapted copies of the template and an older bilingual site. Both passed. Then
+we changed one service area **only in the English text visitors saw**. On both sites the
+check identified the English page and the mismatch with the data sent to search engines.
+
+The sites also had opposite preferences about a training crawler. Reversing either site's
+rule failed the check. What they shared was the test, not the answer.
+
+We served just the generated files without the package. With JavaScript disabled, the main
+heading and image still appeared in both languages on both sites. This was a local trial;
+it did not test an update through a public registry.
+
 ## Limits
 
 - There were four kinds of piece: workstream, repository, guide set and check. Technologies became
