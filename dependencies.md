@@ -194,7 +194,8 @@ index delivery, detail reads and results.
 ## After a merge, on their own
 
 **The merge is the approval.** Each project gets daily proposals of new library versions, with
-its own checks, and a person merges them. After that, nobody should have to type a command.
+its own checks. Patch and minor ones that pass fixed rules [merge on their own](dependency-updates.md);
+a person merges the rest. After that, nobody should have to type a command.
 
 A program on the factory's machine looks at the main branch of every connected project. If its
 libraries are not prepared, it prepares them, one project at a time, and says nothing unless
