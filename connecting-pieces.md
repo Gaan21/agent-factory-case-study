@@ -124,8 +124,12 @@ The sites also had opposite preferences about a training crawler. Reversing eith
 rule failed the check. What they shared was the test, not the answer.
 
 We served just the generated files without the package. With JavaScript disabled, the main
-heading and image still appeared in both languages on both sites. This was a local trial;
-it did not test an update through a public registry.
+heading and image still appeared in both languages on both sites.
+
+We then installed [the published checks from npm](https://www.npmjs.com/package/@gaan21/landing-checks)
+with an empty cache and no credentials. All 14 files matched the source. A copy of the
+template passed validation with its local check scripts removed. This verifies the first
+installation. An upgrade between releases is still untested.
 
 ## Limits
 
